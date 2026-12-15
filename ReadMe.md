@@ -27,7 +27,9 @@
 #### **Termux**
 
 ```sh
-bash <(curl -L https://bit.ly/Py-File-Lock)
+pkg install python -y
+pip install PyFileLock
+python3 -m PyFileLock
 ```
 
 #### **Terminal**

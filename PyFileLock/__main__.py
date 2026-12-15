@@ -3,13 +3,30 @@
 # Tüm hakları saklıdır.
 #
 # Bu dosya, < https://github.com/aylak-github/PyFileLock > parçasıdır.
-# Lütfen GNU Affero Genel Kamu Lisansını okuyun;
+# Lütfen GNU Affero Genel Kamu Lisansını okuyun;19
 # < https://www.github.com/aylak-github/PyFileLock/blob/master/LICENSE/ >
 # ================================================================
 
+from base64 import b16encode, b32encode, b64encode
+from marshal import dumps
+from os import name, stat, system
+from os.path import isfile
+from sys import exit
+from time import ctime, sleep
+from zlib import compress
 
+from rich.console import Console
+from rich.panel import Panel
 
-#############################################################
+rc = Console()
+
+zlb = lambda in_: compress(in_)
+b16 = lambda in_: b16encode(in_)
+b32 = lambda in_: b32encode(in_)
+b64 = lambda in_: b64encode(in_)
+mar = lambda in_: dumps(compile(in_, "<x>", "exec"))
+
+note = ("""#############################################################
 #
 # Bu dosya PyFileLock ile şifrelenmiştir.
 #
@@ -20,8 +37,252 @@
 #
 # PyFileLock: https://www.github.com/aylak-github/PyFileLock
 #
-# Tarih: Fri Jan 27 04:06:10 2023
+# Tarih: %s
 #
-#############################################################
+#############################################################"""% ctime()+ "\n\n")
 
-_ = lambda __ : __import__('zlib').decompress(__import__('base64').b64decode(__[::-1]));exec((_)(b'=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'))
+
+def banner():
+    rc.print(
+        Panel(
+            """
+[#00FFFF]Dosya Şifreleyici[/]
+[#00FF77]Python Dosyalarını Şifreler[/]
+
+
+[#FF8800]Geliştirici:[#FFFF00]  Aylak              
+[#FF8800]Github:[#FFFF00] github.com/aylak-github
+""",
+            title="🔐",
+            subtitle="[#ffffff]PyFileLock",
+            border_style="#00ffff",
+        ),
+        justify="center",
+    )
+
+
+class FileSize:
+    def datas(self, z):
+        for x in ["Byte", "KB", "MB", "GB"]:
+            if z < 1024.0:
+                return "%3.1f %s" % (z, x)
+            z /= 1024.0
+
+    def __init__(self, path):
+        if isfile(path):
+            dts = stat(path).st_size
+            rc.print(
+                Panel(
+                    "[#ffffff] [[#00aaff]-[/]] Şifrelenen Dosya Boyutu : %s"
+                    % self.datas(dts),
+                    border_style="#00ff00",
+                )
+            )
+
+
+def Encode(option, data, output):
+    while True:
+        try:
+            loop = int(
+                rc.input(
+                    Panel(
+                        "[#ffffff] [[#00aaff]-[/]] Şifreleme Gücü : ",
+                        border_style="#ffaa00",
+                    )
+                )
+            )
+            break
+        except Exception:
+            rc.print(
+                Panel("[#ffffff]Lütfen sadece sayı giriniz!", border_style="#ff0000")
+            )
+            sleep(2)
+            if name == "nt":
+                system("cls")
+            else:
+                system("clear")
+            banner()
+    if option == 1:
+        xx = "mar(data.encode('utf8'))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__[::-1]);"
+    elif option == 2:
+        xx = "zlb(data.encode('utf8'))[::-1]"
+        heading = "_ = lambda __ : __import__('zlib').decompress(__[::-1]);"
+    elif option == 3:
+        xx = "b16(data.encode('utf8'))[::-1]"
+        heading = "_ = lambda __ : __import__('base64').b16decode(__[::-1]);"
+    elif option == 4:
+        xx = "b32(data.encode('utf8'))[::-1]"
+        heading = "_ = lambda __ : __import__('base64').b32decode(__[::-1]);"
+    elif option == 5:
+        xx = "b64(data.encode('utf8'))[::-1]"
+        heading = "_ = lambda __ : __import__('base64').b64decode(__[::-1]);"
+    elif option == 6:
+        xx = "b16(zlb(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('zlib').decompress(__import__('base64').b16decode(__[::-1]));"
+    elif option == 7:
+        xx = "b32(zlb(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('zlib').decompress(__import__('base64').b32decode(__[::-1]));"
+    elif option == 8:
+        xx = "b64(zlb(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('zlib').decompress(__import__('base64').b64decode(__[::-1]));"
+    elif option == 9:
+        xx = "zlb(mar(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('zlib').decompress(__[::-1]));"
+    elif option == 10:
+        xx = "b16(mar(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('base64').b16decode(__[::-1]));"
+    elif option == 11:
+        xx = "b32(mar(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('base64').b32decode(__[::-1]));"
+    elif option == 12:
+        xx = "b64(mar(data.encode('utf8')))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('base64').b64decode(__[::-1]));"
+    elif option == 13:
+        xx = "b16(zlb(mar(data.encode('utf8'))))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('zlib').decompress(__import__('base64').b16decode(__[::-1])));"
+    elif option == 14:
+        xx = "b32(zlb(mar(data.encode('utf8'))))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('zlib').decompress(__import__('base64').b32decode(__[::-1])));"
+    elif option == 15:
+        xx = "b64(zlb(mar(data.encode('utf8'))))[::-1]"
+        heading = "_ = lambda __ : __import__('marshal').loads(__import__('zlib').decompress(__import__('base64').b64decode(__[::-1])));"
+    else:
+        exit("\n Yanlış seçenek!")
+    for x in range(loop):
+        try:
+            data = "exec((_)(%s))" % repr(eval(xx))
+        except TypeError as s:
+            rc.print(
+                Panel("[#ffffff] Bilinmeyen Hata : " + str(s), border_style="#ff0000")
+            )
+            exit()
+    with open(output, "w") as f:
+        f.write(note + heading + data)
+        f.close()
+
+
+def MainMenu():
+    try:
+        while True:
+            if name == "nt":
+                system("cls")
+            else:
+                system("clear")
+            banner()
+            rc.print(
+                Panel(
+                    """[#dddddd] [[#00aaff]01[/]] Sadece Marshal olarak şifrele
+ [[#00aaff]02[/]] Sadece Zlib olarak şifrele
+ [[#00aaff]03[/]] Sadece Base16 olarak şifrele
+ [[#00aaff]04[/]] Sadece Base32 olarak şifrele
+ [[#00aaff]05[/]] Sadece Base64 olarak şifrele
+ [[#00aaff]06[/]] Zlib ve Base16 olarak şifrele
+ [[#00aaff]07[/]] Zlib ve Base32 olarak şifrele
+ [[#00aaff]08[/]] Zlib ve Base64 olarak şifrele
+ [#ff0000]Aşağıdaki seçenekler stabil olmadığı için tavsiye edilmez![/]
+ [[#00aaff]09[/]] Marshal ve Zlib olarak şifrele
+ [[#00aaff]10[/]] Marshal ve Base16 olarak şifrele
+ [[#00aaff]11[/]] Marshal ve Base32 olarak şifrele
+ [[#00aaff]12[/]] Marshal ve Base64 olarak şifrele
+ [[#00aaff]13[/]] Marshal, Zlib ve B16 olarak şifrele
+ [[#00aaff]14[/]] Marshal, Zlib ve B32 olarak şifrele
+ [[#00aaff]15[/]] Marshal, Zlib ve B64 olarak şifrele
+ [[#00aaff]00[/]] Kapat""",
+                    border_style="#00ffff",
+                ),
+            )
+            try:
+                option = int(
+                    rc.input(
+                        Panel(
+                            "[#ffffff] [[#00aaff]-[/]] Seçenek", border_style="#ffaa00"
+                        )
+                    )
+                )
+                if int(option) >= 0 and int(option) < 16:
+                    if int(option) == 0 or int(option) == 00:
+                        rc.print(
+                            Panel(
+                                "Bizi tercih ettiğiniz için teşekkürler!",
+                                border_style="#00ff00",
+                            ),
+                            justify="center",
+                        )
+                        exit()
+                    if name == "nt":
+                        system("cls")
+                        break
+                    else:
+                        system("clear")
+                        break
+            except Exception:
+                rc.print(
+                    Panel("[#ffffff]Yanlış seçenek!", border_style="#ff0000"),
+                    justify="center",
+                )
+                sleep(2)
+                if name == "nt":
+                    system("cls")
+                else:
+                    system("clear")
+            else:
+                rc.print(
+                    Panel(
+                        "[#ffffff]Lütfen sadece 1 ile 15 arasında bir sayı giriniz!",
+                        border_style="#ff0000",
+                    )
+                )
+                sleep(2)
+                if name == "nt":
+                    system("cls")
+                else:
+                    system("clear")
+        while True:
+            try:
+                banner()
+                file = rc.input(
+                    Panel(
+                        "[#ffffff] [[#00aaff]-[/]] Dosya Adı veya Yolu : ",
+                        border_style="#ffaa00",
+                    )
+                )
+                data = open(file).read()
+                break
+            except IOError:
+                rc.print(Panel("[#ffffff]Dosya Bulunamadı!", border_style="#ff0000"))
+                sleep(2)
+                if name == "nt":
+                    system("cls")
+                else:
+                    system("clear")
+        a = file.split(".")
+        b = len(a)
+        if b == 1:
+            output = file + "_pyfilelock"
+        else:
+            output = (
+                file.replace(f'.{file.split(".")[b - 1]}', "")
+                + f'_pyfilelock.{file.split(".")[b - 1]}'
+            )
+        Encode(option, data, output)
+        rc.print(
+            Panel(
+                "[#ffffff] [[#00aaff]✓[/]] %s dosyası başarıyla şifrelendi!" % file,
+                border_style="#00ff00",
+            )
+        )
+        rc.print(
+            Panel(
+                "[#ffffff] [[#00aaff]✓[/]] Bu Şekilde Kaydedildi : %s" % output,
+                border_style="#00ff00",
+            )
+        )
+        FileSize(output)
+    except KeyboardInterrupt:
+        sleep(2)
+        exit()
+
+
+if __name__ == "__main__":
+    MainMenu()

@@ -43,7 +43,9 @@ long_description = """
 #### **Termux**
 
 ```sh
-bash <(curl -L https://bit.ly/PyFLock)
+pkg install python -y
+pip install PyFileLock
+python3 -m PyFileLock
 ```
 
 #### **Terminal**
